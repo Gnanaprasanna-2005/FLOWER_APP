@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">App flower</string>
+    <string name="bloomify">BLOOMIFY</string>
+    <string name="good_morning">Good Morning</string>
+    <string name="user_name">Sarah</string>
+    <string name="flower_emoji">🌻</string>
+    <string name="search_hint">Hint of search bar</string>
+    <string name="categories">Categories</string>
+    <string name="show_all">Show All</string>
+    <string name="roses">Roses</string>
+    <string name="seasonal">Seasonal</string>
+    <string name="gift_hamper">Gift Hamper</string>
+    <string name="wedding">Wedding</string>
+    <string name="red_roses_title">Red Roses Bouquet</string>
+    <string name="red_roses_cost">Cost: 699</string>
+    <string name="orchids_title">Enchanting Orchids Flower Bouquet</string>
+    <string name="orchids_cost">Cost: 1299</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_categories">Categories</string>
+    <string name="nav_nearby">Nearby</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_settings">Settings</string>
+    <string name="content_desc_profile">Profile Picture</string>
+    <string name="content_desc_search">Search Icon</string>
+    <string name="content_desc_sort">Sort Icon</string>
+    <string name="content_desc_category">Category Icon</string>
+    <string name="skip">Skip</string>
+    <string name="continue_text">Continue</string>
+    <string name="intro3_title">See Your Vision Instantly</string>
+    <string name="intro3_desc">Drag and drop florals to see your design come to life immediately, without any delay.</string>
+    <string name="content_desc_logo">App Logo</string>
+    <string name="content_desc_intro_image">Intro Image</string>
+    <string name="intro1_title">Meet Your AI Bouquet\nDesigner</string>
+    <string name="intro1_desc">Tell us your occasion, color preference, and style, and our AI will instantly design a stunning, one-of-a-kind bouquet just for you.</string>
+    <string name="intro2_title">Real-time Visualization</string>
+    <string name="intro2_desc">Watch your floral arrangements come to life as you design. What you see is what you get, instantly.</string>
+</resources>

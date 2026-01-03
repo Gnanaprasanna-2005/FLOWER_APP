@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="onboarding_bg">#FFF5FB</color>
+    <color name="button_pink">#F48FB1</color>
+    <color name="text_dark">#1A1A1A</color>
+    <color name="text_grey">#555555</color>
+    <color name="skip_color">#A5A58D</color>
+    <color name="indicator_inactive">#E0E0E0</color>
+</resources>
