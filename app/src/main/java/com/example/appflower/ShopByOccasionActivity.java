@@ -1,47 +1,43 @@
 package com.example.appflower;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.widget.ImageButton;
+import android.view.View;
+import android.widget.ImageView;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.List;
+import androidx.cardview.widget.CardView;
 
 public class ShopByOccasionActivity extends AppCompatActivity {
-
-    private RecyclerView rvFlowers;
-    private FlowersAdapter flowersAdapter;
-    private List<Flower> flowerList;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_shop_by_occasion);
 
-        // Initialize Views
-        rvFlowers = findViewById(R.id.rv_occasional_flowers);
-        ImageButton btnBack = findViewById(R.id.btn_back);
+        ImageView backBtn = findViewById(R.id.back_btn);
+        CardView birthdayCard = findViewById(R.id.occasion_birthday);
+        CardView weddingCard = findViewById(R.id.occasion_wedding);
+        CardView anniversaryCard = findViewById(R.id.occasion_anniversary);
+        CardView sympathyCard = findViewById(R.id.occasion_sympathy);
 
-        // Set up Back Button
-        if (btnBack != null) {
-            btnBack.setOnClickListener(v -> finish());
+        if (backBtn != null) {
+            backBtn.setOnClickListener(v -> finish());
         }
 
-        // Initialize Data
-        flowerList = new ArrayList<>();
-        // Note: Using ic_launcher as placeholder. Replace with actual drawable resources.
-        flowerList.add(new Flower("Paradise On Earth Carnations Flower Bouquet", "₹1500", 4.0f, R.mipmap.ic_launcher));
-        flowerList.add(new Flower("Mixed Brilliance Gerbera Flower Bouquet", "₹749", 3.9f, R.mipmap.ic_launcher));
-        flowerList.add(new Flower("Peachy Pink Bouquet", "₹1329", 4.2f, R.mipmap.ic_launcher));
-        
-        // Adding a few more for scrolling effect similar to previous screen
-        flowerList.add(new Flower("Sunny Day Lilies", "₹1100", 4.6f, R.mipmap.ic_launcher));
-        flowerList.add(new Flower("Lavender Dreams", "₹1600", 4.3f, R.mipmap.ic_launcher));
+        // Navigation from Occasion Screen to Specific Lists
+        if (birthdayCard != null) {
+            birthdayCard.setOnClickListener(v -> startActivity(new Intent(this, BirthdayFlowersActivity.class)));
+        }
 
-        // Set up RecyclerView
-        rvFlowers.setLayoutManager(new LinearLayoutManager(this));
-        flowersAdapter = new FlowersAdapter(flowerList);
-        rvFlowers.setAdapter(flowersAdapter);
+        if (weddingCard != null) {
+            weddingCard.setOnClickListener(v -> startActivity(new Intent(this, WeddingListActivity.class)));
+        }
+
+        if (anniversaryCard != null) {
+            anniversaryCard.setOnClickListener(v -> startActivity(new Intent(this, AnniversaryListActivity.class)));
+        }
+
+        if (sympathyCard != null) {
+            sympathyCard.setOnClickListener(v -> startActivity(new Intent(this, sympathyListActivity.class)));
+        }
     }
 }

@@ -3,11 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAFAFA">
+    android:background="#FDF7FF">
 
-    <!-- Top Toolbar -->
+    <!-- Header Section -->
     <RelativeLayout
-        android:id="@+id/toolbar"
+        android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:paddingHorizontal="16dp"
@@ -19,14 +19,15 @@
             android:layout_height="24dp"
             android:layout_centerVertical="true"
             android:src="@android:drawable/ic_menu_revert"
-            app:tint="#7E57C2" />
+            app:tint="#7E57C2"
+            android:contentDescription="@string/skip" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:text="Settings"
-            android:textColor="#2D2D2D"
+            android:textColor="#333333"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -46,7 +47,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar">
+        app:layout_constraintTop_toBottomOf="@id/header">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -54,7 +55,7 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- ACCOUNT SECTION -->
+            <!-- ACCOUNT -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -69,7 +70,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="20dp"
                 app:cardElevation="0dp">
 
                 <LinearLayout
@@ -77,54 +78,17 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <!-- Manage Profile -->
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:id="@+id/ic_profile" android:layout_width="32dp" android:layout_height="32dp" android:layout_centerVertical="true" android:background="#F3E5F5" android:padding="6dp" android:src="@android:drawable/ic_menu_myplaces" app:tint="#7E57C2"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_toEndOf="@id/ic_profile" android:text="Manage Profile" android:textColor="#333333" android:textSize="15sp"/>
-                        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:src="@android:drawable/ic_media_play" app:tint="#7E57C2"/>
-                    </RelativeLayout>
-
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="64dp" android:background="#F0F0F0"/>
-
-                    <!-- Change Password -->
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:id="@+id/ic_pass" android:layout_width="32dp" android:layout_height="32dp" android:layout_centerVertical="true" android:background="#F3E5F5" android:padding="6dp" android:src="@android:drawable/ic_lock_idle_lock" app:tint="#7E57C2"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_toEndOf="@id/ic_pass" android:text="Change Password" android:textColor="#333333" android:textSize="15sp"/>
-                        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:src="@android:drawable/ic_media_play" app:tint="#7E57C2"/>
-                    </RelativeLayout>
-
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="64dp" android:background="#F0F0F0"/>
-
-                    <!-- Payment Methods -->
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:id="@+id/ic_pay" android:layout_width="32dp" android:layout_height="32dp" android:layout_centerVertical="true" android:background="#F3E5F5" android:padding="6dp" android:src="@android:drawable/ic_menu_agenda" app:tint="#7E57C2"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_toEndOf="@id/ic_pay" android:text="Payment Methods" android:textColor="#333333" android:textSize="15sp"/>
-                    </RelativeLayout>
-
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="64dp" android:background="#F0F0F0"/>
-
-                    <!-- Saved Addresses -->
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:id="@+id/ic_loc" android:layout_width="32dp" android:layout_height="32dp" android:layout_centerVertical="true" android:background="#F3E5F5" android:padding="6dp" android:src="@android:drawable/ic_menu_compass" app:tint="#7E57C2"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_toEndOf="@id/ic_loc" android:text="Saved Addresses" android:textColor="#333333" android:textSize="15sp"/>
-                        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:src="@android:drawable/ic_media_play" app:tint="#7E57C2"/>
-                    </RelativeLayout>
+                    <include layout="@layout/settings_item_row" android:id="@+id/item_profile" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="64dp" android:background="#F5F5F5"/>
+                    <include layout="@layout/settings_item_row" android:id="@+id/item_password" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="64dp" android:background="#F5F5F5"/>
+                    <include layout="@layout/settings_item_row" android:id="@+id/item_payment" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="64dp" android:background="#F5F5F5"/>
+                    <include layout="@layout/settings_item_row" android:id="@+id/item_addresses" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- NOTIFICATIONS SECTION -->
+            <!-- NOTIFICATIONS -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -139,7 +103,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="20dp"
                 app:cardElevation="0dp">
 
                 <LinearLayout
@@ -147,24 +111,18 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:id="@+id/ic_notif" android:layout_width="32dp" android:layout_height="32dp" android:layout_centerVertical="true" android:background="#F3E5F5" android:padding="6dp" android:src="@android:drawable/ic_popup_reminder" app:tint="#7E57C2"/>
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="64dp" android:paddingHorizontal="16dp">
+                        <ImageView android:id="@+id/ic_notif" android:layout_width="36dp" android:layout_height="36dp" android:layout_centerVertical="true" android:background="@drawable/circle_background" android:backgroundTint="#FDF0FF" android:padding="8dp" android:src="@android:drawable/ic_popup_reminder" app:tint="#7E57C2"/>
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_toEndOf="@id/ic_notif" android:text="Push Notifications" android:textColor="#333333" android:textSize="15sp"/>
-                        <Switch android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:checked="true" android:thumbTint="#F06292"/>
+                        <androidx.appcompat.widget.SwitchCompat android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:checked="true" app:thumbTint="#F06292"/>
                     </RelativeLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="64dp" android:background="#F0F0F0"/>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="64dp" android:background="#F5F5F5"/>
 
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:id="@+id/ic_mail" android:layout_width="32dp" android:layout_height="32dp" android:layout_centerVertical="true" android:background="#F3E5F5" android:padding="6dp" android:src="@android:drawable/ic_dialog_email" app:tint="#7E57C2"/>
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="64dp" android:paddingHorizontal="16dp">
+                        <ImageView android:id="@+id/ic_mail" android:layout_width="36dp" android:layout_height="36dp" android:layout_centerVertical="true" android:background="@drawable/circle_background" android:backgroundTint="#FDF0FF" android:padding="8dp" android:src="@android:drawable/ic_dialog_email" app:tint="#7E57C2"/>
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_toEndOf="@id/ic_mail" android:text="Email Notifications" android:textColor="#333333" android:textSize="15sp"/>
-                        <Switch android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:checked="false"/>
+                        <androidx.appcompat.widget.SwitchCompat android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:checked="false"/>
                     </RelativeLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -184,56 +142,70 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="20dp"
                 app:cardElevation="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:id="@+id/ic_lang" android:layout_width="32dp" android:layout_height="32dp" android:layout_centerVertical="true" android:background="#F3E5F5" android:padding="6dp" android:src="@android:drawable/ic_menu_search" app:tint="#7E57C2"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_toEndOf="@id/ic_lang" android:text="Language" android:textColor="#333333" android:textSize="15sp"/>
-                        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:src="@android:drawable/ic_media_play" app:tint="#7E57C2"/>
-                    </RelativeLayout>
-
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="64dp" android:background="#F0F0F0"/>
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:id="@+id/ic_appear" android:layout_width="32dp" android:layout_height="32dp" android:layout_centerVertical="true" android:background="#F3E5F5" android:padding="6dp" android:src="@android:drawable/ic_menu_day" app:tint="#7E57C2"/>
-                        <TextView android:id="@+id/label_appear" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_toEndOf="@id/ic_appear" android:text="Appearance" android:textColor="#333333" android:textSize="15sp"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="8dp" android:layout_toStartOf="@id/arrow_appear" android:text="System" android:textColor="#888888" android:textSize="14sp"/>
-                        <ImageView android:id="@+id/arrow_appear" android:layout_width="20dp" android:layout_height="20dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:src="@android:drawable/ic_media_play" app:tint="#7E57C2"/>
-                    </RelativeLayout>
+                    <include layout="@layout/settings_item_row" android:id="@+id/item_lang" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="64dp" android:background="#F5F5F5"/>
+                    <include layout="@layout/settings_item_row" android:id="@+id/item_appear" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- LOG OUT BUTTON -->
-            <Button
+            <!-- SUPPORT & LEGAL -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginBottom="8dp"
+                android:text="SUPPORT &amp; LEGAL"
+                android:textColor="#888888"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <include layout="@layout/settings_item_row" android:id="@+id/item_help" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="64dp" android:background="#F5F5F5"/>
+                    <include layout="@layout/settings_item_row" android:id="@+id/item_contact" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="64dp" android:background="#F5F5F5"/>
+                    <include layout="@layout/settings_item_row" android:id="@+id/item_privacy" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="64dp" android:background="#F5F5F5"/>
+                    <include layout="@layout/settings_item_row" android:id="@+id/item_terms" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Logout Button -->
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/logout_btn"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:layout_marginTop="16dp"
-                android:backgroundTint="#FCE4EC"
+                android:background="@drawable/rounded_button_pink"
+                android:backgroundTint="#FFEBEE"
                 android:text="Log Out"
                 android:textAllCaps="false"
                 android:textColor="#E91E63"
                 android:textStyle="bold"
-                app:cornerRadius="28dp" />
+                android:textSize="16sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginTop="24dp"
-                android:layout_marginBottom="32dp"
+                android:layout_marginBottom="24dp"
                 android:text="Version 1.2.3 (456)"
                 android:textColor="#AAAAAA"
                 android:textSize="12sp" />

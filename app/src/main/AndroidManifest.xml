@@ -37,6 +37,10 @@
         <activity android:name=".ProductDetailsActivity" />
         <activity android:name=".OrchidDetailsActivity" />
         <activity android:name=".BirthdayFlowersActivity" />
+        <activity android:name=".WeddingListActivity" />
+        <activity android:name=".AnniversaryListActivity" />
+        <activity android:name=".RosesListActivity" />
+        <activity android:name=".NearbyFloristsActivity" />
         <activity android:name=".MainActivity" />
             
     </application>

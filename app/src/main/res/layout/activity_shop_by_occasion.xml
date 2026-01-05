@@ -1,46 +1,125 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#FFF0F5"
-    android:padding="16dp"
-    tools:context=".ShopByOccasionActivity">
+    android:background="#FFF5FB">
 
     <!-- Header -->
     <RelativeLayout
+        android:id="@+id/header"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp">
+        android:layout_height="56dp"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <ImageButton
-            android:id="@+id/btn_back"
+        <ImageView
+            android:id="@+id/back_btn"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:background="@drawable/circle_background"
-            android:src="@drawable/ic_arrow_back" 
-            android:contentDescription="Back"
+            android:layout_centerVertical="true"
+            android:background="@drawable/rounded_button_pink"
+            android:backgroundTint="#F8BBD0"
             android:padding="8dp"
-            app:tint="#E91E63"/>
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="#E91E63" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:text="OCCASIONAL"
-            android:textColor="#000000"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:fontFamily="sans-serif-medium" />
+            android:text="Shop by Occasion"
+            android:textColor="#333333"
+            android:textSize="20sp"
+            android:textStyle="bold" />
     </RelativeLayout>
 
-    <!-- Flowers List -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_occasional_flowers"
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        tools:listitem="@layout/item_flower" />
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header">
 
-</LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Birthday -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/occasion_birthday"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                android:clickable="true"
+                android:focusable="true">
+                <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/red_rose" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|start" android:layout_margin="20dp" android:text="Birthday" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="18sp" />
+                </FrameLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Wedding -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/occasion_wedding"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                android:clickable="true"
+                android:focusable="true">
+                <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/wedding" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|start" android:layout_margin="20dp" android:text="Wedding" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="18sp" />
+                </FrameLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Anniversary -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/occasion_anniversary"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                android:clickable="true"
+                android:focusable="true">
+                <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/rose" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|start" android:layout_margin="20dp" android:text="Anniversary" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="18sp" />
+                </FrameLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Sympathy -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/occasion_sympathy"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                android:clickable="true"
+                android:focusable="true">
+                <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/white_lilles" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|start"
+                        android:layout_margin="20dp"
+                        android:text="Sympathy"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
