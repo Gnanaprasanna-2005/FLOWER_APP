@@ -4,12 +4,15 @@ import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import org.json.JSONException;
+import org.json.JSONObject;
 import java.util.Calendar;
 import java.util.regex.Pattern;
 
@@ -36,7 +39,6 @@ public class RegisterActivity extends AppCompatActivity {
         String roleFromIntent = getIntent().getStringExtra("ROLE");
         final String role = (roleFromIntent != null) ? roleFromIntent : "Buyer";
 
-        // Date of Birth Picker with Restriction (Must be at least 13 years old)
         if (dobInput != null) {
             dobInput.setOnClickListener(v -> {
                 final Calendar c = Calendar.getInstance();
@@ -48,7 +50,6 @@ public class RegisterActivity extends AppCompatActivity {
                         (view, year1, monthOfYear, dayOfMonth) -> dobInput.setText(year1 + "-" + (monthOfYear + 1) + "-" + dayOfMonth),
                         year, month, day);
                 
-                // Restrict to max 13 years ago from today
                 Calendar maxDate = Calendar.getInstance();
                 maxDate.add(Calendar.YEAR, -13);
                 datePickerDialog.getDatePicker().setMaxDate(maxDate.getTimeInMillis());
@@ -79,31 +80,26 @@ public class RegisterActivity extends AppCompatActivity {
         String dob = dobInput.getText().toString().trim();
         String password = passwordInput.getText().toString().trim();
 
-        // 1. Name: Letters only
         if (!Pattern.matches("^[a-zA-Z\\s]+$", name)) {
             usernameInput.setError("Name must contain letters only");
             return false;
         }
 
-        // 2. Email format
         if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             emailInput.setError("Invalid email format");
             return false;
         }
 
-        // 3. Mobile: Exactly 10 digits
         if (phone.length() != 10 || !TextUtils.isDigitsOnly(phone)) {
             phoneInput.setError("Mobile number must be exactly 10 digits");
             return false;
         }
 
-        // 4. Address: Mandatory
         if (TextUtils.isEmpty(address)) {
             addressInput.setError("Address is mandatory");
             return false;
         }
 
-        // 5. DOB: Mandatory
         if (TextUtils.isEmpty(dob)) {
             dobInput.setError("Date of Birth is required");
             return false;
@@ -118,8 +114,42 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void performRegistration(String role) {
-        // API Register Logic here...
-        Toast.makeText(this, "Registration successful!", Toast.LENGTH_SHORT).show();
-        finish();
+        JSONObject postData = new JSONObject();
+        try {
+            postData.put("name", usernameInput.getText().toString().trim());
+            postData.put("email", emailInput.getText().toString().trim());
+            postData.put("phone", phoneInput.getText().toString().trim());
+            postData.put("address", addressInput.getText().toString().trim());
+            postData.put("dob", dobInput.getText().toString().trim());
+            postData.put("password", passwordInput.getText().toString().trim());
+            postData.put("role", role);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        ApiClient.post("auth/register.php", postData, new ApiClient.ApiCallback() {
+            @Override
+            public void onSuccess(String response) {
+                runOnUiThread(() -> {
+                    try {
+                        JSONObject jsonResponse = new JSONObject(response);
+                        if ("success".equals(jsonResponse.getString("status"))) {
+                            Toast.makeText(RegisterActivity.this, "Registration Successful!", Toast.LENGTH_SHORT).show();
+                            finish(); 
+                        } else {
+                            Toast.makeText(RegisterActivity.this, jsonResponse.getString("message"), Toast.LENGTH_SHORT).show();
+                        }
+                    } catch (JSONException e) {
+                        Log.e("REGISTER_ERROR", "JSON Parse Error: " + response);
+                        Toast.makeText(RegisterActivity.this, "Server Error", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
+
+            @Override
+            public void onError(String error) {
+                runOnUiThread(() -> Toast.makeText(RegisterActivity.this, "Network Error: " + error, Toast.LENGTH_SHORT).show());
+            }
+        });
     }
 }

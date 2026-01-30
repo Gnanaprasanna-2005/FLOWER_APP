@@ -187,6 +187,7 @@ public class ApiClient {
                     if (postData != null) {
                         OutputStream os = conn.getOutputStream();
                         BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, StandardCharsets.UTF_8));
+                        Log.d("API_CLIENT", "Sending POST data: " + postData.toString());
                         writer.write(postData.toString());
                         writer.flush();
                         writer.close();
