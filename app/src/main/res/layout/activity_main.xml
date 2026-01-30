@@ -6,76 +6,210 @@
     android:layout_height="match_parent"
     android:background="#FFF5FB">
 
-    <!-- Top Left Profile Section -->
+    <!-- Header Section (Profile & Title) -->
     <LinearLayout
-        android:id="@+id/profile_section"
-        android:layout_width="wrap_content"
+        android:id="@+id/top_header"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="48dp"
-        android:gravity="start"
         android:orientation="vertical"
-        app:layout_constraintStart_toStartOf="parent"
+        android:paddingTop="48dp"
         app:layout_constraintTop_toTopOf="parent">
 
-        <androidx.cardview.widget.CardView
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            app:cardCornerRadius="30dp"
-            app:cardElevation="0dp">
-
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                android:src="@drawable/logo" />
-        </androidx.cardview.widget.CardView>
-
-        <TextView
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Good Morning"
-            android:textColor="#333333"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:paddingHorizontal="24dp">
 
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            <androidx.cardview.widget.CardView
+                android:id="@+id/profile_card"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                app:cardCornerRadius="30dp"
+                app:cardElevation="0dp">
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/logo" />
+            </androidx.cardview.widget.CardView>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Sarah"
+                android:layout_centerHorizontal="true"
+                android:text="BLOMMIFY"
+                android:textColor="#F06292"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <FrameLayout
+                android:id="@+id/notification_btn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:src="@android:drawable/ic_popup_reminder"
+                    app:tint="#555555" />
+
+                <View
+                    android:id="@+id/notification_badge"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/badge_dot_red"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:layout_marginTop="16dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Good Morning"
                 android:textColor="#333333"
                 android:textSize="22sp"
                 android:textStyle="bold" />
-
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/greeting_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sarah"
+                    android:textColor="#333333"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="🌻"
+                    android:textSize="22sp" />
+            </LinearLayout>
+            <LinearLayout
+            android:id="@+id/location_selector"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="24dp"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@android:drawable/ic_menu_mylocation"
+                app:tint="#F06292" />
             <TextView
+                android:id="@+id/location_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:text="🌻"
-                android:textSize="22sp" />
+                android:text="Set your location"
+                android:textColor="#555555"
+                android:textSize="14sp" />
         </LinearLayout>
     </LinearLayout>
+    </LinearLayout>
 
-    <!-- Top App Name -->
-    <TextView
-        android:id="@+id/app_title"
-        android:layout_width="wrap_content"
+    <!-- AI Request Status Section (Swiggy Style) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/ai_status_card"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="48dp"
-        android:text="BLOOMIFY"
-        android:textColor="#F06292"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="16dp"
+        android:visibility="gone"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="6dp"
+        app:layout_constraintTop_toBottomOf="@id/top_header">
+        
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:gravity="center_vertical"
+            android:background="#FFFFFF">
+            
+            <ImageView
+                android:id="@+id/ai_status_image"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:scaleType="centerCrop"
+                android:background="@drawable/rounded_button_pink"
+                android:src="@drawable/logo" />
+                
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="12dp">
+                
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    
+                    <TextView
+                        android:id="@+id/ai_status_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Request Processing..."
+                        android:textColor="#333333"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:id="@+id/ai_status_dot"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/status_dot_green"
+                        android:visibility="gone" />
+                </LinearLayout>
+                    
+                <TextView
+                    android:id="@+id/ai_status_desc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Waiting for seller to quote price"
+                    android:textColor="#888888"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+            
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/ai_status_btn"
+                android:layout_width="80dp"
+                android:layout_height="32dp"
+                android:background="@drawable/rounded_button_pink"
+                android:text="View"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
 
     <!-- Search Bar -->
     <LinearLayout
@@ -83,27 +217,26 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_marginHorizontal="24dp"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="16dp"
         android:background="@drawable/search_bar_bg"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="16dp"
-        app:layout_constraintTop_toBottomOf="@id/profile_section">
-
+        app:layout_constraintTop_toBottomOf="@id/ai_status_card"
+        app:layout_goneMarginTop="24dp">
+        
         <ImageView
             android:layout_width="20dp"
             android:layout_height="20dp"
             android:src="@android:drawable/ic_menu_sort_by_size"
             app:tint="#555555" />
-
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_weight="1"
-            android:text="Hint of search bar"
+            android:text="Search flowers, bouquets..."
             android:textColor="#9E9E9E" />
-
         <ImageView
             android:id="@+id/search_icon"
             android:layout_width="20dp"
@@ -112,7 +245,8 @@
             app:tint="#555555" />
     </LinearLayout>
 
-    <ScrollView
+    <!-- Main Scrollable Content -->
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="16dp"
@@ -125,13 +259,15 @@
             android:orientation="vertical"
             android:paddingHorizontal="24dp">
 
-            <!-- Banner -->
+            <!-- Banner Card -->
             <androidx.cardview.widget.CardView
+                android:id="@+id/banner_explore"
                 android:layout_width="match_parent"
                 android:layout_height="180dp"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="0dp">
-
+                app:cardElevation="0dp"
+                android:clickable="true"
+                android:focusable="true">
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -139,15 +275,12 @@
                     android:src="@drawable/create" />
             </androidx.cardview.widget.CardView>
 
-            <!-- Categories Header -->
+            <!-- Categories -->
             <RelativeLayout
-                android:id="@+id/categories_container"
+                android:id="@+id/categories_header"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:clickable="true"
-                android:focusable="true">
-
+                android:layout_marginTop="24dp">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -155,7 +288,6 @@
                     android:textColor="#F06292"
                     android:textSize="16sp"
                     android:textStyle="bold" />
-
                 <TextView
                     android:id="@+id/view_all_categories"
                     android:layout_width="wrap_content"
@@ -164,109 +296,33 @@
                     android:text="Show All"
                     android:textColor="#555555"
                     android:textSize="14sp"
-                    android:textStyle="bold"
-                    android:clickable="true"
-                    android:focusable="true" />
+                    android:textStyle="bold" />
             </RelativeLayout>
 
-            <!-- Categories Icons -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:gravity="center"
                 android:orientation="horizontal">
-
-                <LinearLayout
-                    android:id="@+id/cat_roses"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <ImageView
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
-                        android:src="@drawable/rose" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Roses"
-                        android:textSize="12sp" />
+                <!-- Category Rose -->
+                <LinearLayout android:id="@+id/cat_roses" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true">
+                    <ImageView android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/rose" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Roses" android:textSize="12sp" />
                 </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/cat_seasonal"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <ImageView
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
-                        android:src="@drawable/seasonal" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Seasonal"
-                        android:textSize="12sp" />
+                <!-- Category Seasonal -->
+                <LinearLayout android:id="@+id/cat_seasonal" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true">
+                    <ImageView android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/seasonal" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Seasonal" android:textSize="12sp" />
                 </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/cat_hamper"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <ImageView
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
-                        android:src="@drawable/gift_hamper" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Gift Hamper"
-                        android:textSize="12sp" />
+                <!-- Category Hamper -->
+                <LinearLayout android:id="@+id/cat_hamper" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true">
+                    <ImageView android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/gift_hamper" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Gift Hamper" android:textSize="12sp" />
                 </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/cat_wedding"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <ImageView
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
-                        android:src="@drawable/wedding" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Wedding"
-                        android:textSize="12sp" />
+                <!-- Category Wedding -->
+                <LinearLayout android:id="@+id/cat_wedding" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true">
+                    <ImageView android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/wedding" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Wedding" android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -277,76 +333,27 @@
                 android:layout_marginTop="24dp"
                 android:columnCount="2"
                 android:useDefaultMargins="true">
-
-                <!-- Product 1: Red Roses -->
-                <LinearLayout
-                    android:id="@+id/product_red_roses"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:orientation="vertical"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="120dp"
-                        app:cardCornerRadius="12dp"
-                        app:cardElevation="0dp">
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/red_rose" />
+                <!-- Rose Card -->
+                <LinearLayout android:id="@+id/product_red_roses" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:clickable="true">
+                    <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="120dp" app:cardCornerRadius="12dp" app:cardElevation="0dp">
+                        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/red_rose" />
                     </androidx.cardview.widget.CardView>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="#FFCDD2"
-                        android:padding="8dp"
-                        android:text="Red Roses Bouquet\nCost: 699"
-                        android:textColor="#D81B60"
-                        android:textSize="12sp" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#FFCDD2" android:padding="8dp" android:text="Red Roses Bouquet\nCost: ₹699" android:textColor="#D81B60" android:textSize="12sp" />
                 </LinearLayout>
-
-                <!-- Product 2: Orchids -->
-                <LinearLayout
-                    android:id="@+id/product_orchids"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:orientation="vertical"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="120dp"
-                        app:cardCornerRadius="12dp"
-                        app:cardElevation="0dp">
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/orchidsflower" />
+                <!-- Orchid Card -->
+                <LinearLayout android:id="@+id/product_orchids" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:clickable="true">
+                    <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="120dp" app:cardCornerRadius="12dp" app:cardElevation="0dp">
+                        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/orchidsflower" />
                     </androidx.cardview.widget.CardView>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="#FFCDD2"
-                        android:padding="8dp"
-                        android:text="Enchanting Orchids Flower Bouquet\nCost: 1299"
-                        android:textColor="#D81B60"
-                        android:textSize="12sp" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#FFCDD2" android:padding="8dp" android:text="Enchanting Orchids Flower Bouquet\nCost: ₹1299" android:textColor="#D81B60" android:textSize="12sp" />
                 </LinearLayout>
             </GridLayout>
 
+            <!-- Bottom space to allow scrolling past bottom nav -->
+            <View android:layout_width="match_parent" android:layout_height="100dp" />
+
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 
     <!-- Bottom Navigation -->
     <LinearLayout
@@ -357,113 +364,32 @@
         android:elevation="12dp"
         android:gravity="center"
         android:orientation="horizontal"
-        android:paddingTop="8dp"
         app:layout_constraintBottom_toBottomOf="parent">
-
         <!-- Home -->
-        <LinearLayout
-            android:id="@+id/home_nav_item"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:clickable="true"
-            android:focusable="true">
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@android:drawable/ic_menu_today"
-                app:tint="#F06292" />
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Home"
-                android:textSize="10sp"
-                android:textColor="#F06292" />
+        <LinearLayout android:id="@+id/home_nav_item" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_today" app:tint="#F06292" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Home" android:textSize="10sp" android:textColor="#F06292" />
         </LinearLayout>
-
         <!-- Categories -->
-        <LinearLayout
-            android:id="@+id/categories_nav_item"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:clickable="true"
-            android:focusable="true">
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@android:drawable/ic_menu_sort_by_size"
-                app:tint="#9E9E9E" />
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Categories"
-                android:textSize="10sp"
-                android:textColor="#9E9E9E" />
+        <LinearLayout android:id="@+id/categories_nav_item" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_sort_by_size" app:tint="#9E9E9E" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Categories" android:textSize="10sp" android:textColor="#9E9E9E" />
+        </LinearLayout>
+        <!-- Shops (NEW) -->
+        <LinearLayout android:id="@+id/shops_nav_item" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/btn_star" app:tint="#9E9E9E" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Shops" android:textSize="10sp" android:textColor="#9E9E9E" />
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@android:drawable/ic_menu_directions"
-                app:tint="#9E9E9E" />
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Nearby"
-                android:textSize="10sp"
-                android:textColor="#9E9E9E" />
+        <!-- Cart -->
+        <LinearLayout android:id="@+id/cart_nav_item" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_send" app:tint="#9E9E9E" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cart" android:textSize="10sp" android:textColor="#9E9E9E" />
         </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@android:drawable/ic_menu_send"
-                app:tint="#9E9E9E" />
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Cart"
-                android:textSize="10sp"
-                android:textColor="#9E9E9E" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/settings_nav_item"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:clickable="true"
-            android:focusable="true">
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@android:drawable/ic_menu_manage"
-                app:tint="#9E9E9E" />
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Settings"
-                android:textSize="10sp"
-                android:textColor="#9E9E9E" />
+        <!-- Settings -->
+        <LinearLayout android:id="@+id/settings_nav_item" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_manage" app:tint="#9E9E9E" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Settings" android:textSize="10sp" android:textColor="#9E9E9E" />
         </LinearLayout>
     </LinearLayout>
 

@@ -126,6 +126,7 @@
         android:layout_marginBottom="16dp"
         android:layout_marginHorizontal="48dp"
         android:background="@drawable/rounded_button_pink"
+        android:backgroundTint="#F19EDC"
         android:text="@string/continue_text"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"

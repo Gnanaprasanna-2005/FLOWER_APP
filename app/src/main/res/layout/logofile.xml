@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFFFF">
@@ -11,50 +12,49 @@
         android:id="@+id/logo_group"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:gravity="center"
-        app:layout_constraintTop_toTopOf="parent"
+        android:orientation="vertical"
         app:layout_constraintBottom_toTopOf="@id/startOrderBtn"
-        app:layout_constraintVertical_bias="0.3">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.5">
 
         <!-- Logo Image -->
         <ImageView
             android:id="@+id/logoImage"
             android:layout_width="280dp"
             android:layout_height="280dp"
-            android:src="@drawable/logo"
             android:contentDescription="App Logo"
-            android:scaleType="fitCenter"/>
+            android:scaleType="fitCenter"
+            android:src="@drawable/logo" />
 
         <!-- Tagline Line 1 -->
         <TextView
             android:id="@+id/tagline1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="40dp"
-            android:text="Flowers of Every Moment"
-            android:textSize="20sp"
-            android:textColor="#C2185B"
-            android:textStyle="bold"
+            android:layout_marginTop="24dp"
             android:fontFamily="serif"
-            android:gravity="center"/>
+            android:gravity="center"
+            android:text="Flowers of Every Moment"
+            android:textColor="#C2185B"
+            android:textSize="20sp"
+            android:textStyle="bold" />
 
         <!-- Tagline Line 2 -->
         <TextView
             android:id="@+id/tagline2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Order Beautiful Hand-Crafted\nBouquets"
-            android:textSize="18sp"
-            android:textColor="#C2185B"
+            android:layout_marginTop="12dp"
             android:fontFamily="serif"
             android:gravity="center"
-            android:lineSpacingExtra="4dp"/>
+            android:lineSpacingExtra="4dp"
+            android:text="Order Beautiful Hand-Crafted\nBouquets"
+            android:textColor="#C2185B"
+            android:textSize="18sp" />
 
     </LinearLayout>
 
-    <!-- Start Order Button -->
     <Button
         android:id="@+id/startOrderBtn"
         android:layout_width="wrap_content"

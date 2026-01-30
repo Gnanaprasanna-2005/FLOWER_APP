@@ -24,7 +24,7 @@ public class intro extends AppCompatActivity {
 
         skipBtn.setOnClickListener(v -> {
             // Skip logic to skip all intros
-            Intent intent = new Intent(intro.this, RoleSelectionActivity.class);
+            Intent intent = new Intent(intro.this, SubscriptionActivity.class);
             startActivity(intent);
         });
     }

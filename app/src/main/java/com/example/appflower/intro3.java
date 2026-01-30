@@ -20,7 +20,7 @@ public class intro3 extends AppCompatActivity {
         }
 
         if (skipBtn != null) {
-            skipBtn.setOnClickListener(v -> startActivity(new Intent(intro3.this, RoleSelectionActivity.class)));
+            skipBtn.setOnClickListener(v -> startActivity(new Intent(intro3.this, SubscriptionActivity.class)));
         }
     }
 }

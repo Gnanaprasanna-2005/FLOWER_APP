@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="category_options">
+        <item>Wedding</item>
+        <item>Birthday</item>
+        <item>Anniversary</item>
+        <item>Seasonal</item>
+        <item>Gift Hamper</item>
+    </string-array>
+</resources>

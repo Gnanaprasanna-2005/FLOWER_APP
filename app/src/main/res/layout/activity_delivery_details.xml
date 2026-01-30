@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAFAFA">
+
+    <!-- Header Section with Notch Support -->
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:orientation="vertical"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:paddingHorizontal="16dp">
+
+            <ImageView
+                android:id="@+id/back_btn"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_centerVertical="true"
+                android:src="@android:drawable/ic_menu_revert"
+                app:tint="#333333" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:text="Delivery Details"
+                android:textColor="#333333"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/bottom_action_bar"
+        app:layout_constraintTop_toBottomOf="@id/header">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Add Address Button -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/add_new_address_btn"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/rounded_button_pink"
+                android:backgroundTint="#FDF0FF"
+                android:text="Add a New Address"
+                android:textAllCaps="false"
+                android:textColor="#E91E63"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Your Addresses"
+                android:textColor="#333333"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- Address Cards -->
+            <RadioGroup
+                android:id="@+id/address_radio_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <!-- Home Address -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_home"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:contentPadding="4dp">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp">
+                        <ImageView android:id="@+id/ic_h" android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/circle_background" android:backgroundTint="#FDF0FF" android:padding="8dp" android:src="@android:drawable/ic_menu_myplaces" app:tint="#7E57C2"/>
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_toEndOf="@id/ic_h" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Home" android:textColor="#333333" android:textStyle="bold" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Jane Doe, 123 Blossom Lane, Floral City, 90210" android:textColor="#888888" android:textSize="12sp" />
+                        </LinearLayout>
+                        <RadioButton android:id="@+id/radio_home" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:checked="true" />
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Work Address -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_work"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:contentPadding="4dp">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp">
+                        <ImageView android:id="@+id/ic_w" android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/circle_background" android:backgroundTint="#FDF0FF" android:padding="8dp" android:src="@android:drawable/ic_menu_agenda" app:tint="#7E57C2"/>
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_toEndOf="@id/ic_h" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Work" android:textColor="#333333" android:textStyle="bold" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Jane Doe, 456 Petal Place, Suite 100, Gardenia Town, 90211" android:textColor="#888888" android:textSize="12sp" />
+                        </LinearLayout>
+                        <RadioButton android:id="@+id/radio_work" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" />
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- New Dynamic Address -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_new_address"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:contentPadding="4dp">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp">
+                        <ImageView android:id="@+id/ic_n" android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/circle_background" android:backgroundTint="#FDF0FF" android:padding="8dp" android:src="@android:drawable/ic_menu_directions" app:tint="#7E57C2"/>
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_toEndOf="@id/ic_n" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="New Address" android:textColor="#333333" android:textStyle="bold" />
+                            <TextView android:id="@+id/tv_new_address_details" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Jane Doe, 789 New Way, Flower District, 90212" android:textColor="#888888" android:textSize="12sp" />
+                        </LinearLayout>
+                        <RadioButton android:id="@+id/radio_new" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" />
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+            </RadioGroup>
+
+            <!-- Delivery Time Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="Choose a Delivery Time"
+                android:textColor="#333333"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/date_picker_card"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:contentPadding="16dp">
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:id="@+id/tv_selected_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tuesday, 28 May" android:textColor="#333333" android:textStyle="bold" />
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_alignParentEnd="true" android:src="@android:drawable/ic_menu_today" app:tint="#888888" />
+                </RelativeLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Time Slots -->
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="100dp"
+                android:columnCount="2">
+                <TextView android:id="@+id/time_slot_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="8dp" android:background="@drawable/search_bar_bg" android:gravity="center" android:padding="16dp" android:text="9 AM - 12 PM" android:textColor="#888888" />
+                <TextView android:id="@+id/time_slot_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="8dp" android:background="@drawable/search_bar_bg" android:gravity="center" android:padding="16dp" android:text="1 PM - 4 PM" android:textColor="#888888" />
+                <TextView android:id="@+id/time_slot_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="8dp" android:background="@drawable/search_bar_bg" android:gravity="center" android:padding="16dp" android:text="4 PM - 7 PM" android:textColor="#888888" />
+                <TextView android:id="@+id/time_slot_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="8dp" android:background="@drawable/search_bar_bg" android:gravity="center" android:padding="16dp" android:text="7 PM - 9 PM" android:textColor="#888888" />
+            </GridLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/bottom_action_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FDF7FF"
+        android:padding="24dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/confirm_btn"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:background="@drawable/rounded_button_pink"
+            android:text="Confirm &amp; Continue"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

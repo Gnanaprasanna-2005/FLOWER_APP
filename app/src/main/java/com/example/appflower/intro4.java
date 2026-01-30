@@ -13,7 +13,7 @@ public class intro4 extends AppCompatActivity {
 
         Button continueButton = findViewById(R.id.continue_button);
         if (continueButton != null) {
-            continueButton.setOnClickListener(v -> startActivity(new Intent(intro4.this, RoleSelectionActivity.class)));
+            continueButton.setOnClickListener(v -> startActivity(new Intent(intro4.this, SubscriptionActivity.class)));
         }
     }
 }

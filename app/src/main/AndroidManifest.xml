@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -10,6 +12,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
         android:theme="@style/Theme.AppFlower">
         
         <activity
@@ -29,7 +32,7 @@
         <activity android:name=".LoginActivity" />
         <activity android:name=".RegisterActivity" />
         <activity android:name=".SellerRegisterActivity" />
-        <activity android:name=".SellerSubmittedActivity" />
+
         <activity android:name=".SellerDashboardActivity" />
         <activity android:name=".SearchActivity" />
         <activity android:name=".SettingsActivity" />
@@ -41,7 +44,49 @@
         <activity android:name=".AnniversaryListActivity" />
         <activity android:name=".RosesListActivity" />
         <activity android:name=".NearbyFloristsActivity" />
+        <activity android:name=".CartActivity" />
+        <activity android:name=".ProfileActivity" />
+        <activity android:name=".ChangePasswordActivity" />
+        <activity android:name=".SavedAddressesActivity" />
+        <activity android:name=".PaymentMethodsActivity" />
+        <activity android:name=".ContactUsActivity" />
+        <activity android:name=".TermsOfServiceActivity" />
+        <activity android:name=".EditEmailActivity" />
+        <activity android:name=".EditPhoneActivity" />
+        <activity android:name=".AddContactActivity" />
+        <activity android:name=".sympathyListActivity" />
+        <activity android:name=".HelpCenterActivity" />
+        <activity android:name=".CustomizeBouquetActivity" />
+        <activity android:name=".AIProcessingActivity" />
+        <activity android:name=".AIBouquetResultActivity" />
+        <activity android:name=".SelectFloristActivity" />
+        <activity android:name=".ConfirmationActivity" />
+        <activity android:name=".TrackOrderActivity" />
+        <activity android:name=".DeliveryDetailsActivity" />
+        <activity android:name=".PaymentDetailsActivity" />
+        <activity android:name=".RevenueActivity" />
+        <activity android:name=".SellerOrdersActivity" />
+        <activity android:name=".AddBouquetActivity" />
+        <activity android:name=".SellerBouquetsActivity" />
+        <activity android:name=".SellerProfileActivity" />
+        <activity android:name=".EditSellerProfileActivity" />
+        <activity android:name=".SellerReviewsActivity" />
+        <activity android:name=".SellerAIRequestsActivity" />
+        <activity android:name=".AdminDashboardActivity" />
+        <activity android:name=".AdminOrdersActivity" />
+        <activity android:name=".AdminProfileActivity" />
+        <activity android:name=".ManageSellersActivity" />
+
+        <activity android:name=".TotalUsersActivity" />
+        <activity android:name=".ForgotPasswordActivity" />
+        <activity android:name=".ResetPasswordActivity" />
+        <activity android:name=".EditNameActivity" />
+        <activity android:name=".VerifyAccountActivity" />
+        <activity android:name=".DeleteAccountActivity" />
         <activity android:name=".MainActivity" />
+        <activity android:name=".SubscriptionActivity" />
+        <activity android:name=".ShopMenuActivity" />
+        <activity android:name=".AIRequestTrackingActivity" />
             
     </application>
 
